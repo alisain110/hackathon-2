@@ -1,55 +1,50 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!--
+SYNC IMPACT REPORT
+Version change: N/A → 1.0.0
+Added sections: Core Principles (I-VI), Additional Constraints, Development Workflow, Governance
+Removed sections: None
+Modified principles: N/A (new constitution)
+Templates requiring updates:
+  - ✅ plan-template.md: Constitution Check aligns with new principles
+  - ✅ spec-template.md: Requirements align with new constraints
+  - ✅ tasks-template.md: Task categorization reflects new principles
+Templates not requiring updates:
+  - ✅ CLAUDE.md: Already references constitution file
+Follow-up TODOs: None
+-->
+# Todo In-Memory Python Console Application Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. Spec-Driven Development (NON-NEGOTIABLE)
+Spec-driven development is mandatory for all features and changes. All specifications must be clearly defined before implementation begins. Claude Code is the only entity allowed to write source code. Human developers may only write specifications, review outputs, and approve or reject results.
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+### II. CLI-First Interface
+Every functionality must be accessible via command-line interface. The application runs in the terminal with text-based input/output. Commands must follow standard CLI patterns with clear help documentation. The interface must support human-readable formats for all operations.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### III. Memory-Only Storage (NON-NEGOTIABLE)
+All task data must be stored only in memory. No persistence to files, databases, or external storage is allowed. Data exists only for the duration of the application session. This ensures simplicity and prevents complexity from data management concerns.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### IV. Five Core Features Mandatory
+The application must implement exactly five core features: Add Task, List Tasks, Update Task, Delete Task, and Mark Complete. Each feature must be fully functional according to the specification. No additional features (priority, deadlines, categories, etc.) are permitted without explicit constitutional amendment.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### V. Error Handling and Input Validation
+The application must handle all invalid inputs gracefully. Invalid commands display help text. Invalid task IDs produce descriptive error messages. Empty titles are rejected for operations requiring them. The application must never crash due to bad input and must provide clear feedback to users.
 
-### [PRINCIPLE_6_NAME]
+### VI. Clean Code and Separation of Concerns
 
+The codebase must be readable, well-structured, and follow Python best practices. Concerns must be separated clearly: CLI handling, business logic, and data storage must be in distinct modules. Code must be maintainable and follow established Python conventions and standards.
 
-[PRINCIPLE__DESCRIPTION]
+## Additional Constraints
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+The application uses Python 3.13+ and must run in the terminal. The implementation is entirely by Claude Code with no manual coding allowed. The repository structure must include constitution.md, specs-history/, sre/ (for source code), README.md, and CLAUDE.md. All development follows Spec-Kit Plus and spec-driven agentic development methodology.
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+## Development Workflow
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
-
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+The development process follows the agent workflow: Spec Authority → Task Modeling → CLI Interaction → Workflow Orchestration → Implementation (Claude Code) → Validation & QA → Compliance Sentinel → Release. All changes must pass through this workflow. Human developers may only provide specifications, review outputs, and approve or reject results. No manual code modifications are permitted.
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+This constitution defines the binding rules, constraints, and development law for the Todo In-Memory CLI Application. All agents (human or AI) must obey this document. Any behavior not explicitly allowed here is forbidden. This document is the highest authority in the project - if any other instruction conflicts with this constitution, this document wins. Amendments require creating a new version in /specs-history/ and explicit approval.
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+**Version**: 1.0.0 | **Ratified**: 2025-12-27 | **Last Amended**: 2025-12-27

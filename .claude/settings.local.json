@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python -m sre.cli.main)",
+      "Bash(python test_todo_app.py)",
+      "Bash(python test_intermediate_todo_app.py)",
+      "Bash(timeout 5s python -m sre.cli.main)",
+      "Bash(git remote add origin https://github.com/alisain110/hackathon-2.git)",
+      "Bash(git add .)"
+    ]
+  }
+}
